@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мармеладные мишки</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="sky"></div><div id="tint"></div><canvas id="bgfx"></canvas><canvas id="fx"></canvas><main id="game" class="hidden">
+<header class="hud panel">
+ <button class="round" id="pause">❚❚</button><h1 id="title"></h1><button class="round" id="gear">⚙</button>
+ <div class="time card"><small data-i="time"></small><b id="clock"></b></div>
+ <div class="bar"><i id="fill"></i><span style="left:40%"></span><span style="left:3%"></span></div>
+ <div class="rate" id="rate"></div>
+ <div class="goals card" id="goals"></div>
+ <div class="score card"><small data-i="score"></small><b id="score"></b></div>
+</header>
+<section class="wrap"><div id="board"></div></section>
+<footer class="boosters panel" id="boosters"></footer>
+</main>
+<div id="map" class="show"><div id="scroll"><div id="world"></div></div><div class="top"><b id="mapTitle"></b><b id="total"></b><button class="round" id="mapGear">⚙</button></div></div>
+<div id="modal"><div class="box panel" id="box"></div></div>
+<script src="/sdk.js"></script>
+<script src="js/i18n.js"></script><script src="js/levels.js"></script><script src="js/audio.js"></script><script src="js/fx.js"></script><script src="js/board.js"></script><script src="js/map.js"></script><script src="js/ui.js"></script><script src="js/yandex.js"></script>
+</body></html>
