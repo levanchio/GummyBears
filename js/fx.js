@@ -48,7 +48,7 @@ const FX={parts:[],amb:[],flyers:[],
   for(const s of [0,1])for(let i=0;i<4;i++)setTimeout(()=>{for(let j=0;j<26;j++){const a=-Math.PI/2+(s?-1:1)*this.rnd(.15,.75),v=this.rnd(9,20);this.put({k:'conf',x:s*innerWidth,y:innerHeight*.9,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:this.rnd(6,12),c:this.col[j%6],g:.2,fade:.006,rot:a,spin:this.rnd(-.25,.25)})}},i*350)}
 };
 (()=>{const [bg,top]=['bgfx','fx'].map(id=>document.getElementById(id)),B=bg.getContext('2d'),C=top.getContext('2d');let D=1;
- const size=()=>{D=Math.min(2,devicePixelRatio||1);bg.width=innerWidth;bg.height=innerHeight;top.width=innerWidth*D;top.height=innerHeight*D};size();addEventListener('resize',size);
+ const size=()=>{D=Math.min(2,devicePixelRatio||1);bg.width=innerWidth;bg.height=innerHeight;top.width=innerWidth*D;top.height=innerHeight*D;for(const c of [bg,top]){c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}};size();addEventListener('resize',size);
  // заранее рисуем глянцевые капли, чтобы не считать градиенты каждый кадр
  FX.gels=FX.col.map((c,i)=>{const k=document.createElement('canvas');k.width=k.height=48;const g=k.getContext('2d'),q=g.createRadialGradient(19,16,2,24,24,22);q.addColorStop(0,'#fff');q.addColorStop(.25,c);q.addColorStop(.8,c);q.addColorStop(1,FX.dark[i]);g.fillStyle=q;g.beginPath();g.ellipse(24,24,21,18,0,0,7);g.fill();g.fillStyle='#fffc';g.beginPath();g.ellipse(17,15,6,3.4,-.6,0,7);g.fill();return k});
  for(const n of ['row','col','cherry','box1','jelly1','gift',...[0,1,2,3,4,5].map(i=>'bear'+i)])FX.pic(`assets/img/${n}.png`);

@@ -242,3 +242,20 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-w
  .box .goals img{width:30px}.box .goals div{font-size:13px}.box .card{padding:2px 6px}
  .box .stars{font-size:36px}.box .stars .star{height:40px;width:auto}
 }
+
+/* пауза слева, настройки справа */
+#pause{justify-self:start}#gear{justify-self:end}
+/* отступы: ПК — 16px между плашкой и инструментами, телефон — 10px между блоками */
+@media(orientation:landscape) and (min-height:501px){#game{row-gap:16px}}
+@media(orientation:landscape) and (max-height:500px){#game{row-gap:10px;column-gap:10px}}
+@media(orientation:portrait){#game{gap:10px}}
+/* телефон вертикально: поле крупнее, инструменты компактнее */
+@media(orientation:portrait) and (max-width:599px){
+ #game{--s:min(100vw - 8px,100dvh - 330px);padding-left:4px;padding-right:4px}
+ .wrap{padding:2px;border-width:3px}.piece img{padding:0}
+ .boosters{gap:14px;padding:5px 12px 8px}.boosters button{width:68px;font-size:10px;padding:2px}.boosters img{width:36px;height:36px}.boosters em{font-size:12px}
+}
+@media(orientation:portrait) and (max-width:599px) and (max-height:750px){#game{--s:min(100vw - 8px,100dvh - 278px)}}
+/* планшет вертикально и очень низкие телефоны */
+@media(orientation:portrait) and (min-width:600px){#game{--s:min(96vw,100dvh - 404px,720px)}}
+@media(orientation:portrait) and (max-height:600px){.box{padding:12px;gap:6px}.box h2{font-size:22px}.box .btn{padding:8px}.box .news{padding:5px 10px}.box .goals img{width:40px}}
